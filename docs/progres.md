@@ -1,6 +1,6 @@
 # Catatan perkembangan UAS SKB
 
-**20 Desember 2026 · Replikasi independen tahap pertama selesai.** Fase 3–8 sudah dijalankan untuk varian rekonstruksi. Status replikasi parsial. Fase 9 belum dimulai. [Hasil](Replikasi.md) dan [protokol](Metode_replikasi.md) menjelaskan keputusan dan batas validasi. Dokumen audit lama tetap merekam kondisi sebelum penulisan pengendali.
+**20 Desember 2026 · Fase 9, penulisan makalah.** Codex menyiapkan [Word](../output/Makalah_SKB.docx) dan [PDF](../output/Makalah_SKB.pdf) berdasarkan [hasil](Replikasi.md) dan [protokol](Metode_replikasi.md). Status replikasi parsial. Pengguna memilih mempertahankan sampul berisi enam nama dan meminta usulan pembagian tugas. Kontribusi individu, persetujuan jumlah anggota di luar pedoman 3–4 mahasiswa, dan skor kemiripan masih perlu dikonfirmasi. Persetujuan dosen atas pilihan artikel telah dikonfirmasi pengguna.
 
 | Komponen baru | Status | Bukti dan batas |
 |---|---|---|
@@ -14,7 +14,7 @@
 
 **Kontribusi baru.** Pengguna meminta replikasi mandiri. Codex menulis dan menjalankan pengendali, pengujian, penalaan, analisis, grafik dan laporan teknis. Kontribusi tiap anggota masih perlu dicatat sesuai aktivitas nyata.
 
-**Langkah berikutnya.** Tinjau bersama pengaruh tanda galat MAP dan geometri Gambar 7, perbedaan Gambar 8 versus Tabel 6, serta batas klaim kestabilan. Kelompok perlu menilai asumsi sebelum menarik kesimpulan akhir dan menyusun makalah. Jangan menghapus eksperimen gagal.
+**Langkah berikutnya.** Tinjau bersama pengaruh tanda galat MAP dan geometri Gambar 7, perbedaan Gambar 8 versus Tabel 6, serta batas klaim kestabilan. Lengkapi kontribusi sesuai pekerjaan nyata dan perbarui PDF setelah peninjauan kelompok.
 
 ## Arsip fase 0 sebelum integrasi
 

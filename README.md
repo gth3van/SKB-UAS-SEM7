@@ -1,6 +1,8 @@
 # UAS Sistem Kontrol Biomedis · Replikasi independen
 
-**Hasil per 20 Desember 2026.** Replikasi parsial dengan loop tertutup. Target nominal tercapai, transien berbeda, Kasus 1 berosilasi dan Kasus 2 tidak layak pada asumsi model. Paket eksperimen ini belum merupakan makalah akhir.
+**Makalah dan paket teknis, 20 Desember 2026.** [Makalah PDF](output/Makalah_SKB.pdf) dan [naskah Word](output/Makalah_SKB.docx). Replikasi parsial dengan loop tertutup. Target nominal tercapai, transien berbeda, Kasus 1 berosilasi dan Kasus 2 tidak layak pada asumsi model. Lampiran D memuat usulan tugas yang masih perlu disesuaikan dengan kontribusi nyata.
+
+Gunakan perintah di bawah dari folder SKB_Replikasi. Diagram blok makalah tersedia di [docs/diagram_blok.png](docs/diagram_blok.png) dan dapat dibuat kembali dengan `python -m scripts.diagram`. Diagram konseptual ini terpisah dari 52 berkas hasil eksperimen. Dokumen fase 0 di bawah merupakan catatan historis sebelum implementasi pengendali.
 
 - [Laporan replikasi PDF](output/pdf/Replikasi.pdf) · [Versi Markdown](docs/Replikasi.md) · [Metode dan persamaan](docs/Metode_replikasi.md)
 - [Grafik nominal](results/figures/nominal.png) · [Kasus ekstrem](results/figures/extremes.png) · [Parameter terpilih](results/replication/selected.json)
