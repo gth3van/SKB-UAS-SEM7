@@ -1,6 +1,10 @@
-# UAS Sistem Kontrol Biomedis · Audit fase 0
+# UAS Sistem Kontrol Biomedis · Replikasi independen
 
-**Status per 20 Desember 2026.** Audit draf dan rekonstruksi mandiri plant dengan tunda tetap. Paket ini belum berisi simulasi loop tertutup atau makalah akhir. Tujuannya memeriksa konsistensi model, grafik dan klaim awal.
+**Hasil per 20 Desember 2026.** Replikasi parsial dengan loop tertutup. Target nominal tercapai, transien berbeda, Kasus 1 berosilasi dan Kasus 2 tidak layak pada asumsi model. Paket eksperimen ini belum merupakan makalah akhir.
+
+- [Laporan replikasi PDF](output/pdf/Replikasi.pdf) · [Versi Markdown](docs/Replikasi.md) · [Metode dan persamaan](docs/Metode_replikasi.md)
+- [Grafik nominal](results/figures/nominal.png) · [Kasus ekstrem](results/figures/extremes.png) · [Parameter terpilih](results/replication/selected.json)
+- [Hasil utama](results/tables/closed_loop.csv) · [Perbandingan Tabel 6](results/tables/table6_comparison.csv) · [Margin](results/tables/margins.csv) · [Ketahanan](results/tables/robustness_summary.csv)
 
 - [Laporan audit PDF](output/pdf/Audit_Fase_0.pdf) dan [versi Markdown](docs/Audit_Fase_0.md)
 - [Progres dan isu terbuka](docs/progres.md) · [Peta persamaan dan diagram](docs/peta_model.md) · [Pemeriksaan panduan](docs/panduan.md)
@@ -17,10 +21,14 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m scripts.verify
 .\.venv\Scripts\python.exe -m scripts.audit_figures
+.\.venv\Scripts\python.exe -m scripts.tune
+.\.venv\Scripts\python.exe -m scripts.experiments
+.\.venv\Scripts\python.exe -m scripts.stability
+.\.venv\Scripts\python.exe -m scripts.plots
 .\.venv\Scripts\python.exe -m scripts.check_rebuild
 ```
 
-Jika Python aktif sudah memiliki paket yang tercantum, gunakan empat perintah terakhir dengan `python`. Tidak diperlukan notebook, layanan daring atau benih acak setelah dependensi dan PDF tersedia. Perintah terakhir menjalankan ulang uji dan eksperimen dari folder sementara tanpa hasil terdahulu, lalu membandingkan 26 CSV dan satu PNG pada mesin yang sama. Variasi huruf, rasterisasi, akhir baris dan pembulatan numerik antarsistem dapat memengaruhi hash atau desimal terakhir.
+Jika dependensi sudah tersedia, gunakan `python` langsung. Untuk **memeriksa seluruh paket dalam satu perintah**, jalankan `python -m scripts.check_rebuild` dari akar ZIP yang telah diekstrak. Skrip menjalankan ulang uji dan eksperimen di folder sementara dari kode, konfigurasi dan PDF, lalu membandingkan 52 berkas dengan salinan saat ini. Tidak diperlukan notebook atau layanan daring. Benih tercatat di configs/replication.json. Perbedaan rasterisasi, font, akhir baris atau pembulatan antarsistem dapat memengaruhi hash. Jalankan urutan lengkap di atas untuk membuat ulang hasil lokal. Bila hanya ingin memakai gain tersimpan, jalankan scripts.experiments, scripts.stability dan scripts.plots. Penalaan dan uji lengkap memerlukan waktu lebih lama.
 
 Sumber digitasi adalah [PDF penerbit](https://www.nature.com/articles/s41598-026-41657-2.pdf) di `references/s41598-026-41657-2.pdf`. Skrip memeriksa SHA-256 dari `configs/experiment.json`. Periksa ulang bingkai bila edisi berubah. Folder baseline dan dokumen pribadi di references dipertahankan di komputer, di luar pelacakan Git dan ZIP teknis. ZIP memuat PDF artikel akses terbuka. Jika memakai checkout Git saja, salin PDF penerbit yang sesuai ke lokasi itu sebelum digitasi.
 
@@ -28,12 +36,17 @@ Sumber digitasi adalah [PDF penerbit](https://www.nature.com/articles/s41598-026
 
 | Kode | Tujuan dan kriteria | Pelaksanaan dan keluaran |
 |---|---|---|
-| V1 | Unit test harus lulus sebelum membaca hasil. | 12 uji lulus. Termasuk langkah, pulsa gabungan, parameter, jalur nol, arah metrik dan pusat aturan. |
+| V1 | Unit test harus lulus sebelum membaca hasil. | 29 uji lulus termasuk 12 uji audit, pengendali, prediktor, tunda berubah dan analisis frekuensi. |
 | V2 | 3 plant × 2 periode × 4 jalur. Galat langkah ≤ 10⁻¹⁰, waktu respons tepat, galat akhir terhadap K < 10⁻⁷. | `scripts.verify` menghasilkan 24 baris lulus pada open_loop.csv. Maksimum sekitar 1,55 × 10⁻¹². |
 | V3 | Selesaikan K u = r − y₀ dan cek kotak batas. Uji batas indeks yang lebih kuat dari tunda saja. | steady.csv dan bounds.csv. Nominal dan Kasus 1 layak. Kasus 2 gagal melacak secara tunak dalam batas model. |
 | D1 | Ekstrak 16 kurva dengan masker legenda. Kolom yang hilang harus terlihat. | `scripts.audit_figures` menulis data/digitized/*.csv dan coverage.csv. Nilai NaN berarti tidak terbaca. Batas jumlah kolom minimum hanya mendeteksi kegagalan ekstraksi besar. |
 | D2 | Uji konsistensi Gambar 8–9 dan 10–11 tanpa memasang gain ke data. | replay.csv, replay_nominal.csv, replay_case1.csv, replay_case2.csv dan audit_io.png. Ada selisih pada ketiga skenario. |
 | D3 | Bandingkan metrik 8a/8b dengan Tabel 6 dan geser seluruh bingkai ±1 piksel. | figure8_metrics.csv dan frame_sensitivity.csv. Terdapat 18 baris sensitivitas, dua keluaran untuk sembilan posisi. Tidak ada ambang penerimaan kesamaan yang ditetapkan artikel. |
+| R1 | Penalaan nominal tanpa target grafik, 480 kandidat per desain. | tuning_history.csv memuat 1.440 baris. Parameter terbaik tiap desain di results/replication/selected.json. |
+| R2 | Bandingkan 3 desain pada 3 plant. | Sembilan deret di results/replication, closed_loop.csv dan table6_comparison.csv. RMSE terhadap digitasi hanya untuk FLST. |
+| R3 | Periksa kegagalan pelacakan, derau berpasangan dan ketergantungan asumsi. | robustness.csv, robustness_summary.csv dan controller_sensitivity.csv. Hasil uji 1.000 s berbeda dari ringkasan nominal 600 s. |
+| R4 | Uji respons frekuensi linear beku dan konfirmasi akar di luar lingkaran satuan. | margins.csv, all_crossings.csv dan case1_characteristic_roots.csv. Cakupan analisis dijelaskan dalam metode. |
+| R5 | Bangun grafik dari konfigurasi, deret waktu dan tabel. | nominal, extremes, membership, gains, sensitivity dan robustness dalam PNG. |
 
 Nama tabel di atas relatif terhadap `results/tables/`. Data mentah digitasi menyimpan waktu dalam detik, median, nilai vertikal terendah dan tertinggi serta jumlah piksel per kolom. Parameter panel dan masker berbentuk fraksi luas sumbu disimpan di `configs/panels.csv`. Masker ditentukan sebelum perhitungan metrik. Gambar 12 hanya disimpan sebagai pembanding. Tabel cetak artikel dan aturan fuzzy ditranskripsi secara manual di configs. Laporan audit ditulis dari hasil ini dan tidak ikut berubah otomatis ketika program dijalankan.
 

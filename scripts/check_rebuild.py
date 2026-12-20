@@ -7,9 +7,9 @@ from pathlib import Path
 
 
 def artifacts(base):
-    folders = ("data/digitized", "results/tables", "results/figures")
+    folders = ("data/digitized", "results/tables", "results/figures", "results/replication")
     return {path.relative_to(base) for folder in folders for path in (base/folder).glob("*")
-            if path.suffix in (".csv", ".png")}
+            if path.suffix in (".csv", ".png", ".json")}
 
 
 def main():
@@ -21,7 +21,8 @@ def main():
         (work/"references").mkdir()
         shutil.copy2(root/"references/s41598-026-41657-2.pdf", work/"references")
         for args in (["unittest","discover","-s","tests","-v"],
-                     ["scripts.verify"], ["scripts.audit_figures"]):
+                     ["scripts.verify"], ["scripts.audit_figures"], ["scripts.tune"],
+                     ["scripts.experiments"], ["scripts.stability"], ["scripts.plots"]):
             subprocess.run([sys.executable, "-m", *args], cwd=work, check=True)
         expected, rebuilt = artifacts(root), artifacts(work)
         changed = {p for p in expected & rebuilt if (root/p).read_bytes() != (work/p).read_bytes()}

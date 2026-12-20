@@ -1,0 +1,27 @@
+{
+  "dt_s": 1.0,
+  "nominal_s": 600,
+  "stress_s": 1000,
+  "last_window_s": 100,
+  "derivative_filter_s": 5.0,
+  "predictor_filter_s": 13.0,
+  "error_scale": [20,20],
+  "rate_scale": [0.5,0.5],
+  "gain_floor": 0.1,
+  "noise_seeds": [721,722,723,724,725,726,727,728,729,730],
+  "noise_sd": [0.5,2.0],
+  "tuning": {
+    "seed": 20973,
+    "global_trials": 160,
+    "elite_count": 4,
+    "rounds": 5,
+    "per_elite": 16,
+    "Kp_factor": [0.08,3.0],
+    "Ti_s": [20,600],
+    "Td_s": [0.1,35],
+    "lambda": [0.8,1.2],
+    "mu": [0.45,1.0],
+    "overshoot_penalty": 0.5,
+    "variation_penalty": 0.005
+  }
+}

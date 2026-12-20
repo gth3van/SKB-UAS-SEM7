@@ -1,6 +1,22 @@
 # Catatan perkembangan UAS SKB
 
-**20 Desember 2026 · Fase 0 selesai untuk bahan yang tersedia.** Rekonstruksi awal plant tetap dan pemeriksaan konsistensi sumber sudah dijalankan. Fase 1 masih terbuka untuk peninjauan kelompok. Pengendali belum diintegrasikan.
+**20 Desember 2026 · Replikasi independen tahap pertama selesai.** Fase 3–8 sudah dijalankan untuk varian rekonstruksi. Status replikasi parsial. Fase 9 belum dimulai. [Hasil](Replikasi.md) dan [protokol](Metode_replikasi.md) menjelaskan keputusan dan batas validasi. Dokumen audit lama tetap merekam kondisi sebelum penulisan pengendali.
+
+| Komponen baru | Status | Bukti dan batas |
+|---|---|---|
+| PID dan FOPID | VERIFIED | Kesetaraan integer, urutan tanda, uji fungsi kuadrat serta pelepasan saturasi lulus. Konfigurasi hasil penalaan sendiri. |
+| Penjadwalan fuzzy | IMPLEMENTED | Uji 75 konsekuen serta pusat lulus. Pusat tetap. Hukum pembaruan Pers. (11) belum bisa ditetapkan dari informasi artikel. |
+| Prediktor dan model | VERIFIED | Model penuh nominal, residual model ideal, mismatch, tunda variabel, respons terhadap masukan aktual. Ini satu interpretasi MSP. |
+| Target Gambar 8, 9 dan Tabel 6 | IN PROGRESS | Simulasi dan pembandingan selesai. Replikasi parsial, definisi indeks dan parameter artikel belum tersedia secara lengkap. |
+| Pelacakan ekstrem | FAILED | Kasus 1 berosilasi pada gain nominal. Kasus 2 gagal karena target tidak terjangkau. |
+| Analisis lanjutan | IMPLEMENTED | Margin per kanal, determinan multivariabel, sensitivitas, gain ±50%, tunda dan derau. Tidak ada klaim pembuktian global. |
+| Reproduksibilitas | VERIFIED | 29 uji lulus, 52 berkas eksperimen identik per bita di folder bersih pada mesin sama, termasuk penalaan. |
+
+**Kontribusi baru.** Pengguna meminta replikasi mandiri. Codex menulis dan menjalankan pengendali, pengujian, penalaan, analisis, grafik dan laporan teknis. Kontribusi tiap anggota masih perlu dicatat sesuai aktivitas nyata.
+
+**Langkah berikutnya.** Tinjau bersama pengaruh tanda galat MAP dan geometri Gambar 7, perbedaan Gambar 8 versus Tabel 6, serta batas klaim kestabilan. Kelompok perlu menilai asumsi sebelum menarik kesimpulan akhir dan menyusun makalah. Jangan menghapus eksperimen gagal.
+
+## Arsip fase 0 sebelum integrasi
 
 | Bagian | Status | Bukti atau pekerjaan terbuka |
 |---|---|---|
