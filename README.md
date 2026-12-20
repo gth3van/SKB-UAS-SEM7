@@ -6,7 +6,7 @@ Kalau ingin langsung menjalankan simulasi, mulai dari [tutorial VS Code](#vs-cod
 
 ## Kontribusi pada replikasi
 
-- **gth3van** ikut menelaah artikel, meninjau kode, menjalankan ulang pengujian di VS Code, memeriksa grafik nominal, dan merevisi makalah. [Profil GitHub](https://github.com/gth3van)
+- **gth3van** — Bedah jurnal dan memberikan ide. [Profil GitHub](https://github.com/gth3van)
 - **OpenAI Codex** membantu telaah artikel, mengimplementasikan simulasi Python, menyiapkan pengujian dan grafik, serta menyusun draf awal makalah dan panduan menjalankan kode.
 
 ## Berkas proyek
