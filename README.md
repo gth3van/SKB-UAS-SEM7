@@ -4,10 +4,6 @@
 
 Kalau ingin langsung menjalankan simulasi, mulai dari [tutorial VS Code](#vs-code). Diagram blok tersedia di [docs/diagram_blok.png](docs/diagram_blok.png) dan dapat dibuat kembali dengan `python -m scripts.diagram`. Dokumen fase 0 merekam pemeriksaan sebelum implementasi pengendali.
 
-## Kontribusi pada replikasi
-
-- **gth3van** — Bedah jurnal dan memberikan ide. [Profil GitHub](https://github.com/gth3van)
-- **OpenAI Codex** membantu telaah artikel, mengimplementasikan simulasi Python, menyiapkan pengujian dan grafik, serta menyusun draf awal makalah dan panduan menjalankan kode.
 
 ## Berkas proyek
 
