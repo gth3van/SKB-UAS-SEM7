@@ -4,6 +4,13 @@
 
 Kalau ingin langsung menjalankan simulasi, mulai dari [tutorial VS Code](#vs-code). Diagram blok tersedia di [docs/diagram_blok.png](docs/diagram_blok.png) dan dapat dibuat kembali dengan `python -m scripts.diagram`. Dokumen fase 0 merekam pemeriksaan sebelum implementasi pengendali.
 
+## Kontribusi pada replikasi
+
+- **gth3van** ikut menelaah artikel, meninjau kode, menjalankan ulang pengujian di VS Code, memeriksa grafik nominal, dan merevisi makalah. [Profil GitHub](https://github.com/gth3van)
+- **OpenAI Codex** membantu telaah artikel, mengimplementasikan simulasi Python, menyiapkan pengujian dan grafik, serta menyusun draf awal makalah dan panduan menjalankan kode.
+
+## Berkas proyek
+
 - [Laporan replikasi PDF](output/pdf/Replikasi.pdf) · [Versi Markdown](docs/Replikasi.md) · [Metode dan persamaan](docs/Metode_replikasi.md)
 - [Grafik nominal](results/figures/nominal.png) · [Kasus ekstrem](results/figures/extremes.png) · [Parameter terpilih](results/replication/selected.json)
 - [Hasil utama](results/tables/closed_loop.csv) · [Perbandingan Tabel 6](results/tables/table6_comparison.csv) · [Margin](results/tables/margins.csv) · [Ketahanan](results/tables/robustness_summary.csv)
