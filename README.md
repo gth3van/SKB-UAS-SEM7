@@ -1,0 +1,44 @@
+# UAS Sistem Kontrol Biomedis · Audit fase 0
+
+**Status per 20 Desember 2026.** Audit draf dan rekonstruksi mandiri plant dengan tunda tetap. Paket ini belum berisi simulasi loop tertutup atau makalah akhir. Tujuannya memeriksa konsistensi model, grafik dan klaim awal.
+
+- [Laporan audit PDF](output/pdf/Audit_Fase_0.pdf) dan [versi Markdown](docs/Audit_Fase_0.md)
+- [Progres dan isu terbuka](docs/progres.md) · [Peta persamaan dan diagram](docs/peta_model.md) · [Pemeriksaan panduan](docs/panduan.md)
+- [Inventaris sumber awal](docs/inventaris.csv) · [Audit sitasi](docs/sitasi.md) · [Metadata DOI](docs/metadata_crossref.csv)
+- [Grafik perbandingan masukan–keluaran](results/figures/audit_io.png) · [Verifikasi loop terbuka](results/tables/open_loop.csv)
+
+## Menjalankan ulang
+
+Diuji dengan Python 3.11.0 pada Windows. Gunakan direktori proyek sebagai direktori kerja. Eksekusi ulang menulis CSV dan PNG pada lokasi yang sama. Simpan hasil eksperimen pribadi di tempat terpisah sebelum mengubah konfigurasi.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m scripts.verify
+.\.venv\Scripts\python.exe -m scripts.audit_figures
+.\.venv\Scripts\python.exe -m scripts.check_rebuild
+```
+
+Jika Python aktif sudah memiliki paket yang tercantum, gunakan empat perintah terakhir dengan `python`. Tidak diperlukan notebook, layanan daring atau benih acak setelah dependensi dan PDF tersedia. Perintah terakhir menjalankan ulang uji dan eksperimen dari folder sementara tanpa hasil terdahulu, lalu membandingkan 26 CSV dan satu PNG pada mesin yang sama. Variasi huruf, rasterisasi, akhir baris dan pembulatan numerik antarsistem dapat memengaruhi hash atau desimal terakhir.
+
+Sumber digitasi adalah [PDF penerbit](https://www.nature.com/articles/s41598-026-41657-2.pdf) di `references/s41598-026-41657-2.pdf`. Skrip memeriksa SHA-256 dari `configs/experiment.json`. Periksa ulang bingkai bila edisi berubah. Folder baseline dan dokumen pribadi di references dipertahankan di komputer, di luar pelacakan Git dan ZIP teknis. ZIP memuat PDF artikel akses terbuka. Jika memakai checkout Git saja, salin PDF penerbit yang sesuai ke lokasi itu sebelum digitasi.
+
+## Eksperimen dan hasil aktual
+
+| Kode | Tujuan dan kriteria | Pelaksanaan dan keluaran |
+|---|---|---|
+| V1 | Unit test harus lulus sebelum membaca hasil. | 12 uji lulus. Termasuk langkah, pulsa gabungan, parameter, jalur nol, arah metrik dan pusat aturan. |
+| V2 | 3 plant × 2 periode × 4 jalur. Galat langkah ≤ 10⁻¹⁰, waktu respons tepat, galat akhir terhadap K < 10⁻⁷. | `scripts.verify` menghasilkan 24 baris lulus pada open_loop.csv. Maksimum sekitar 1,55 × 10⁻¹². |
+| V3 | Selesaikan K u = r − y₀ dan cek kotak batas. Uji batas indeks yang lebih kuat dari tunda saja. | steady.csv dan bounds.csv. Nominal dan Kasus 1 layak. Kasus 2 gagal melacak secara tunak dalam batas model. |
+| D1 | Ekstrak 16 kurva dengan masker legenda. Kolom yang hilang harus terlihat. | `scripts.audit_figures` menulis data/digitized/*.csv dan coverage.csv. Nilai NaN berarti tidak terbaca. Batas jumlah kolom minimum hanya mendeteksi kegagalan ekstraksi besar. |
+| D2 | Uji konsistensi Gambar 8–9 dan 10–11 tanpa memasang gain ke data. | replay.csv, replay_nominal.csv, replay_case1.csv, replay_case2.csv dan audit_io.png. Ada selisih pada ketiga skenario. |
+| D3 | Bandingkan metrik 8a/8b dengan Tabel 6 dan geser seluruh bingkai ±1 piksel. | figure8_metrics.csv dan frame_sensitivity.csv. Terdapat 18 baris sensitivitas, dua keluaran untuk sembilan posisi. Tidak ada ambang penerimaan kesamaan yang ditetapkan artikel. |
+
+Nama tabel di atas relatif terhadap `results/tables/`. Data mentah digitasi menyimpan waktu dalam detik, median, nilai vertikal terendah dan tertinggi serta jumlah piksel per kolom. Parameter panel dan masker berbentuk fraksi luas sumbu disimpan di `configs/panels.csv`. Masker ditentukan sebelum perhitungan metrik. Gambar 12 hanya disimpan sebagai pembanding. Tabel cetak artikel dan aturan fuzzy ditranskripsi secara manual di configs. Laporan audit ditulis dari hasil ini dan tidak ikut berubah otomatis ketika program dijalankan.
+
+## Asal dan batas penggunaan
+
+H. Khodadadi, H. Ghadiri, dan A. Dehghani, Scientific Reports 16, 20973 (2026), [DOI](https://doi.org/10.1038/s41598-026-41657-2). Artikel dibagikan tanpa perubahan menurut [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Tabel, grafik dan CSV merupakan transkripsi atau olahan baru. Koordinat awal berasal dari D1 draf. Kode ditulis ulang dengan bantuan Codex. Kebijakan dosen mensyaratkan implementasi sendiri dan pengungkapan AI. Kelompok perlu meninjau, memahami dan mencatat kontribusi aktual sebelum memakai hasil dalam pengumpulan.
+
+Seluruh perhitungan digunakan untuk studi simulasi. Satuan obat yang bertentangan belum terselesaikan. Hasil bukan pedoman penggunaan obat.

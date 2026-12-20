@@ -1,0 +1,19 @@
+{
+  "inputs": ["DPM", "SNP"],
+  "outputs": ["CO", "MAP"],
+  "output_units": ["mL/(min kg)", "mmHg"],
+  "input_units": "numeric model scale only: mg vs microgram unresolved",
+  "y0": [80, 140],
+  "reference": [100, 120],
+  "input_min": [0, 0],
+  "input_max": [6, 10],
+  "source": "Khodadadi et al. (2026) pp. 4 and 9. Nominal y0 and reference reused for cases 1 and 2 as an assumption.",
+  "assumptions": "Constant additive baseline, zero input history, zero initial deviations, no external disturbance. Inputs held over each sample.",
+  "step_dt_s": [1.0, 0.5],
+  "step_horizon_s": 12600,
+  "step_tolerance": 1e-10,
+  "lower_bound_dt_s": 0.01,
+  "lower_bound_horizon_s": 100,
+  "replay_dt_s": [1.0, 0.5],
+  "paper_pdf_sha256": "14f21d27b3e52a141fb34f009740bde80ae1496c6137361dda4be6076235452e"
+}

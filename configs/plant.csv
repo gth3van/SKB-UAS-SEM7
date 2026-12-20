@@ -1,0 +1,13 @@
+scenario,output,input,K,tau_s,delay_s,page,equation,source_note
+nominal,CO,DPM,5,300,60,9,20,Table 1 p.4
+nominal,CO,SNP,12,150,50,9,20,Table 1 p.4
+nominal,MAP,DPM,3,40,60,9,20,Table 1 p.4
+nominal,MAP,SNP,-15,40,50,9,20,Table 1 p.4
+case1,CO,DPM,12,600,60,13,21,Printed matrix
+case1,CO,SNP,25,600,60,13,21,Printed matrix
+case1,MAP,DPM,9,60,60,13,21,Printed matrix
+case1,MAP,SNP,-50,60,60,13,21,Printed matrix
+case2,CO,DPM,1,70,15,13,22,Printed matrix
+case2,CO,SNP,-15,70,15,13,22,Printed matrix
+case2,MAP,DPM,0,,,13,22,Zero transfer - no identifiable tau or delay
+case2,MAP,SNP,-1,30,15,13,22,Printed matrix
