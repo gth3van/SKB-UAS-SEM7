@@ -15,10 +15,18 @@ Gunakan perintah di bawah dari folder SKB_Replikasi. Diagram blok makalah tersed
 
 ## Menjalankan ulang
 
+### VS Code
+
+Buka folder proyek yang berisi README ini. Pasang ekstensi Python dari Microsoft. Jika dependensi belum tersedia, pilih **Python: Create Environment** di Command Palette, lalu pilih **Venv**, **Python 3.11**, dan `requirements.txt`. Di komputer yang sudah memiliki dependensi, cukup pilih interpreter tersebut melalui **Python: Select Interpreter**.
+
+Di **Run and Debug** (`Ctrl+Shift+D`), pilih **SKB — Simulasi dan buka grafik**, lalu tekan `F5`. Simulasi memakai parameter hasil penalaan yang tersimpan, membuat ulang CSV dan PNG, lalu membuka grafik nominal. Pilih **SKB — Uji ulang lengkap** untuk mengulang digitasi, penalaan, dan pengujian dari awal.
+
+### PowerShell
+
 Diuji dengan Python 3.11.0 pada Windows. Gunakan direktori proyek sebagai direktori kerja. Eksekusi ulang menulis CSV dan PNG pada lokasi yang sama. Simpan hasil eksperimen pribadi di tempat terpisah sebelum mengubah konfigurasi.
 
 ```powershell
-py -3.11 -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m scripts.verify
@@ -32,7 +40,7 @@ py -3.11 -m venv .venv
 
 Jika dependensi sudah tersedia, gunakan `python` langsung. Untuk **memeriksa seluruh paket dalam satu perintah**, jalankan `python -m scripts.check_rebuild` dari akar ZIP yang telah diekstrak. Skrip menjalankan ulang uji dan eksperimen di folder sementara dari kode, konfigurasi dan PDF, lalu membandingkan 52 berkas dengan salinan saat ini. Tidak diperlukan notebook atau layanan daring. Benih tercatat di configs/replication.json. Perbedaan rasterisasi, font, akhir baris atau pembulatan antarsistem dapat memengaruhi hash. Jalankan urutan lengkap di atas untuk membuat ulang hasil lokal. Bila hanya ingin memakai gain tersimpan, jalankan scripts.experiments, scripts.stability dan scripts.plots. Penalaan dan uji lengkap memerlukan waktu lebih lama.
 
-Sumber digitasi adalah [PDF penerbit](https://www.nature.com/articles/s41598-026-41657-2.pdf) di `references/s41598-026-41657-2.pdf`. Skrip memeriksa SHA-256 dari `configs/experiment.json`. Periksa ulang bingkai bila edisi berubah. Folder baseline dan dokumen pribadi di references dipertahankan di komputer, di luar pelacakan Git dan ZIP teknis. ZIP memuat PDF artikel akses terbuka. Jika memakai checkout Git saja, salin PDF penerbit yang sesuai ke lokasi itu sebelum digitasi.
+Sumber digitasi adalah [PDF penerbit](https://www.nature.com/articles/s41598-026-41657-2.pdf) di `references/s41598-026-41657-2.pdf`. PDF akses terbuka tersebut sudah disertakan di repositori dan paket ZIP. Skrip memeriksa SHA-256 dari `configs/experiment.json`. Periksa ulang bingkai bila edisi berubah.
 
 ## Eksperimen dan hasil aktual
 

@@ -1,0 +1,22 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "SKB — Simulasi dan buka grafik",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "scripts.run_simulation",
+            "args": ["--open"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "SKB — Uji ulang lengkap",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "scripts.check_rebuild",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}
