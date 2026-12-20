@@ -2,7 +2,7 @@
 
 **Makalah dan paket teknis, 20 Desember 2026.** [Makalah PDF](output/Makalah_SKB.pdf) dan [naskah Word](output/Makalah_SKB.docx). Replikasi parsial dengan loop tertutup. Target nominal tercapai, transien berbeda, Kasus 1 berosilasi dan Kasus 2 tidak layak pada asumsi model. Lampiran D memuat usulan tugas yang masih perlu disesuaikan dengan kontribusi nyata.
 
-Gunakan perintah di bawah dari folder SKB_Replikasi. Diagram blok makalah tersedia di [docs/diagram_blok.png](docs/diagram_blok.png) dan dapat dibuat kembali dengan `python -m scripts.diagram`. Diagram konseptual ini terpisah dari 52 berkas hasil eksperimen. Dokumen fase 0 di bawah merupakan catatan historis sebelum implementasi pengendali.
+Kalau ingin langsung menjalankan simulasi, mulai dari [tutorial VS Code](#vs-code). Diagram blok tersedia di [docs/diagram_blok.png](docs/diagram_blok.png) dan dapat dibuat kembali dengan `python -m scripts.diagram`. Dokumen fase 0 merekam pemeriksaan sebelum implementasi pengendali.
 
 - [Laporan replikasi PDF](output/pdf/Replikasi.pdf) · [Versi Markdown](docs/Replikasi.md) · [Metode dan persamaan](docs/Metode_replikasi.md)
 - [Grafik nominal](results/figures/nominal.png) · [Kasus ekstrem](results/figures/extremes.png) · [Parameter terpilih](results/replication/selected.json)
@@ -17,9 +17,23 @@ Gunakan perintah di bawah dari folder SKB_Replikasi. Diagram blok makalah tersed
 
 ### VS Code
 
-Buka folder proyek yang berisi README ini. Pasang ekstensi Python dari Microsoft. Jika dependensi belum tersedia, pilih **Python: Create Environment** di Command Palette, lalu pilih **Venv**, **Python 3.11**, dan `requirements.txt`. Di komputer yang sudah memiliki dependensi, cukup pilih interpreter tersebut melalui **Python: Select Interpreter**.
+#### Setup sekali
 
-Di **Run and Debug** (`Ctrl+Shift+D`), pilih **SKB — Simulasi dan buka grafik**, lalu tekan `F5`. Simulasi memakai parameter hasil penalaan yang tersimpan, membuat ulang CSV dan PNG, lalu membuka grafik nominal. Pilih **SKB — Uji ulang lengkap** untuk mengulang digitasi, penalaan, dan pengujian dari awal.
+1. Buka **File → Open Folder** dan pilih folder proyek yang berisi `README.md` dan `requirements.txt`.
+2. Buka **Extensions** (`Ctrl+Shift+X)) dan pasang ekstensi **Python** dari Microsoft. Siapkan Python 3.11.
+3. Tekan `Ctrl+Shift+P`, pilih **Python: Create Environment**, lalu pilih **Venv**, **Python 3.11**, dan `requirements.txt` saat diminta. Jika paket sudah terpasang, pilih interpreter tersebut lewat **Python: Select Interpreter**.
+
+#### Jalankan simulasi
+
+1. Buka **Run and Debug** (`Ctrl+Shift+D`).
+2. Pilih **SKB — Simulasi dan buka grafik** dari menu di bagian atas, lalu tekan `F5`.
+3. Ketika terminal menampilkan **Grafik nominal tersimpan**, grafik akan dibuka. Jika jendela grafik belum muncul, buka [grafik nominal](results/figures/nominal.png) dari Explorer VS Code.
+
+Run ini memakai parameter pengendali yang sudah ditala dan membuat ulang tabel CSV serta grafik PNG. Baca [tabel hasil](results/tables/closed_loop.csv) untuk waktu tunak dan galat tiap kanal, atau buka [grafik kasus ekstrem](results/figures/extremes.png) untuk melihat respons kedua kasus.
+
+Untuk mengulang digitasi, penalaan, simulasi, dan pengujian, pilih **SKB — Uji ulang lengkap** di menu yang sama. Verifikasi selesai saat terminal menampilkan `VERIFIED: 52 files identical in a clean working directory.` Pada komputer lain, perbedaan pustaka, font, rasterisasi, atau akhir baris dapat memengaruhi perbandingan berkas meskipun simulasi selesai.
+
+Jika menu SKB belum terlihat, periksa bahwa folder yang dibuka memuat [konfigurasi Run and Debug](.vscode/launch.json). Jika muncul `ModuleNotFoundError`, pilih interpreter yang dipakai saat memasang `requirements.txt`.
 
 ### PowerShell
 
